@@ -25,6 +25,18 @@ export class TelaProdutos {
     reviewAvaliacao!:Locator;
     submitButton!:Locator;
     confirmacaoAvaliacao!:Locator;
+    
+    //metodo privado de organização
+    categoria!:Locator;
+    categoriaSelecionada!:string;
+    subcategoriasExibidas!:Locator;
+    subcategoria!: Locator;
+    tituloResultadoFiltro!: Locator;
+    todasCategorias!: Locator;
+    marca!: Locator;
+    marcaSelecionada!: string;  
+    todasMarcas!: Locator;
+
 
 
     constructor(page: Page) {
@@ -41,6 +53,8 @@ export class TelaProdutos {
         //metodo privado para organização
         this.inicializarLocatorsDetalhes();  
         this.inicializarLocatorsAvaliacao();
+        this.inicializarLocatorsCategorias();
+        this.inicializarLocatorsMarcas();
     }
 
     //locators separados em métodos privados - estudo
@@ -62,6 +76,20 @@ export class TelaProdutos {
         this.confirmacaoAvaliacao = this.page.getByText('Thank you for your review.');
     }
 
+    private inicializarLocatorsCategorias() {
+        this.todasCategorias = this.page.locator('.panel.panel-default');
+        this.categoria = this.todasCategorias.first();
+
+        this.subcategoriasExibidas = this.categoria.locator('.panel-collapse');
+        this.subcategoria = this.subcategoriasExibidas.locator('a').first();
+
+        this.tituloResultadoFiltro = this.page.locator('h2.title');
+    }
+
+    private inicializarLocatorsMarcas() {
+        this.todasMarcas = this.page.locator('.brands-name li a');
+        this.marca = this.todasMarcas.first();
+    }
 
     async acessarPagina() {
         await this.page.goto('https://automationexercise.com/products');
@@ -76,6 +104,7 @@ export class TelaProdutos {
         await this.viewProduct.click();
     }
 
+    //avaliacao
     async inserirNomeAvaliacao(nome:string){
         await this.nomeAvaliacao.fill(nome);
     }
@@ -92,4 +121,32 @@ export class TelaProdutos {
     await this.submitButton.click();
     }
 
+    //categorias
+    async selecionarCategoria(indice: number = 0) {
+        const categoriaSelecionada = this.todasCategorias.nth(indice);
+
+        const categoria = categoriaSelecionada.locator('.panel-heading a');
+
+        this.categoriaSelecionada = await categoria.innerText();
+
+        this.subcategoriasExibidas = categoriaSelecionada.locator('.panel-collapse');
+        this.subcategoria = this.subcategoriasExibidas.locator('a').first();
+
+        await categoria.click();
+    }
+
+    async selecionarSubCategoria(){
+        await this.subcategoria.click();
+    }
+
+    //marcas
+    async selecionarMarca(indice: number = 0) {
+        this.marca = this.todasMarcas.nth(indice);
+
+        this.marcaSelecionada = (await this.marca.textContent() ?? '')
+        .replace(/\(\d+\)/, '')
+        .trim();
+
+        await this.marca.click();
+    }
 }
