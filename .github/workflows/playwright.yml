@@ -123,23 +123,30 @@ jobs:
               npx playwright test "tests/catalogo-de-produtos/AQ-9/visualizar-produtos.spec.ts"
               ;;
               "API: catalogo-de-produtos / AQ-9")
-              npx playwright test "tests/catalogo-de-produtos/AQ-9/visualizar-produtos-api.spec.ts"
+                npx playwright test "tests/catalogo-de-produtos/AQ-9/visualizar-produtos-api.spec.ts"
               ;;
               "Story: catalogo-de-produtos / AQ-10")
-              npx playwright test "tests/catalogo-de-produtos/AQ-10/filtrar-produtos.spec.ts" --project=chromium --grep "AQ-TC-54"
+                npx playwright test "tests/catalogo-de-produtos/AQ-10/filtrar-produtos.spec.ts" --project=chromium --grep "AQ-TC-54"
               ;;
               "Story: catalogo-de-produtos / AQ-11")
-              npx playwright test "tests/catalogo-de-produtos/AQ-11/buscar-produtos.spec.ts"
+                npx playwright test "tests/catalogo-de-produtos/AQ-11/buscar-produtos.spec.ts"
               ;;
               "API: catalogo-de-produtos / AQ-11")
-              npx playwright test "tests/catalogo-de-produtos/AQ-11/buscar-produtos-api.spec.ts"
+                npx playwright test "tests/catalogo-de-produtos/AQ-11/buscar-produtos-api.spec.ts"
               ;;
               "Story: catalogo-de-produtos / AQ-12")
-              npx playwright test "tests/catalogo-de-produtos/AQ-12/avaliar-produtos.spec.ts"
+                npx playwright test "tests/catalogo-de-produtos/AQ-12/avaliar-produtos.spec.ts"
               ;;
             esac
           fi
-    
+      - name: Upload artifacts Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-playwright
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Sync results with BesTest
         run: node scripts/sincronizar-bestest.js
         env:
