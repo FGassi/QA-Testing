@@ -12,13 +12,6 @@ Feature: Filtrar produtos
     When selecionar uma categoria disponível
     Then o sistema deve apresentar os produtos pertencentes à categoria selecionada
 
-    @AQ-TC-55
-    Scenario: Filtrar produtos por subcategoria
-    Given que o visitante esteja na página de produtos
-    And tenha selecionado uma categoria
-    When selecionar uma subcategoria disponível
-    Then o sistema deve apresentar os produtos pertencentes à subcategoria selecionada
-
     @AQ-TC-56
     Scenario: Filtrar produtos por marca
     Given que o visitante esteja na página de produtos

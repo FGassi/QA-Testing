@@ -43,24 +43,6 @@ function encontrarTestes(suites) {
 
 const specs = encontrarTestes(relatorio.suites);
 
-console.log('Quantidade de suites:', relatorio.suites?.length);
-console.log('Quantidade de specs encontrados:', specs.length);
-
-console.log(
-    'Dados encontrados no relatório:',
-    JSON.stringify(
-        specs.map(spec => ({
-            arquivo: spec.file,
-            titulo: spec.title,
-            testes: (spec.tests || []).map(teste => ({
-                projeto: teste.projectName,
-                quantidadeResultados: teste.results?.length
-            }))
-        })),
-        null,
-        2
-    )
-);
 
 // Define os ciclos e as faixas de casos de cada User Story
 const configuracaoStories = {
@@ -114,6 +96,15 @@ const configuracaoStories = {
         validarCaso: {
             UI: numero => [47,48,49,50,51].includes(numero),
             API: numero => [52,53].includes(numero),
+        },
+    },
+
+    'AQ-10': {
+        ciclos: {
+            UI: 'AQ-CY-15',
+        },
+        validarCaso: {
+            API: numero => [54,56,57,58].includes(numero),
         },
     },
 

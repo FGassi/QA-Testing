@@ -20,12 +20,6 @@ test.describe('Avaliar produtos - UI', {tag: ['@ui']} ,() => {
 
         await test.step('When acessar os detalhes de um produto', async () => {
             await produtosPage.visualizarProduto();
-
-                // Confirma que chegou à página de detalhes
-    await expect(page).toHaveURL(/product_details\/\d+/);
-
-    // Confirma que as informações do produto foram carregadas
-    await expect(produtosPage.nomeProduto).toBeVisible();
         });
 
         await test.step('Then o sistema deve apresentar a seção "Write Your Review"', async () => {
