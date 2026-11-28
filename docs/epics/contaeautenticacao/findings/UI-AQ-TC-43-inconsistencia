@@ -1,0 +1,17 @@
+### Finding — Pesquisa de produtos retorna resultados com correspondência apenas na categoria
+
+**Contexto:** Durante a execução do teste AQ-TC-43 (Realizar uma nova pesquisa após uma pesquisa anterior), foi identificada uma inconsistência nos resultados apresentados pela funcionalidade de pesquisa de produtos.
+
+**Comportamento observado:**
+
+Ao realizar uma pesquisa utilizando o termo Dress, o sistema apresentou o seguinte produto:
+Informação	Resultado
+Termo pesquisado	Dress
+Nome do produto	Sleeves Top and Short - Blue & Pink
+Categoria	Kids > Dress
+
+**Comportamento esperado:** Considerando que a funcionalidade está sendo testada como uma pesquisa pelo nome do produto, espera-se que os resultados apresentados contenham correspondência com o termo pesquisado no nome.
+
+**Resultado:** O sistema apresentou um produto cujo nome não contém o termo pesquisado, mas cuja categoria possui essa correspondência.
+
+**Conclusão:** Foi identificada uma possível inconsistência na filtragem dos produtos, pois a pesquisa apresenta resultados com correspondência na categoria, mesmo quando não existe correspondência no nome do produto.

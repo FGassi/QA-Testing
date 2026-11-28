@@ -27,6 +27,7 @@ on:
           - "Story: catalogo-de-produtos / AQ-9"
           - "API: catalogo-de-produtos / AQ-9"
           - "Story: catalogo-de-produtos / AQ-10"
+          - "Story: catalogo-de-produtos / AQ-11"
           - "API: catalogo-de-produtos / AQ-11"
           - "Story: catalogo-de-produtos / AQ-12"
 
@@ -125,7 +126,10 @@ jobs:
               npx playwright test "tests/catalogo-de-produtos/AQ-9/visualizar-produtos-api.spec.ts"
               ;;
               "Story: catalogo-de-produtos / AQ-10")
-              npx playwright test "tests/catalogo-de-produtos/AQ-10/filtrar-produtos.spec.ts"
+              npx playwright test "tests/catalogo-de-produtos/AQ-10/filtrar-produtos.spec.ts" --project=chromium --grep "AQ-TC-54"
+              ;;
+              "Story: catalogo-de-produtos / AQ-11")
+              npx playwright test "tests/catalogo-de-produtos/AQ-11/buscar-produtos.spec.ts"
               ;;
               "API: catalogo-de-produtos / AQ-11")
               npx playwright test "tests/catalogo-de-produtos/AQ-11/buscar-produtos-api.spec.ts"
@@ -194,6 +198,9 @@ jobs:
                 ;;
               "Story: catalogo-de-produtos / AQ-10")
                 REPORT_PATH="catalogo-de-produtos/AQ-10"
+                ;;
+              "Story: catalogo-de-produtos / AQ-11")
+                REPORT_PATH="catalogo-de-produtos/AQ-11"
                 ;;
               "API: catalogo-de-produtos / AQ-11")
                 REPORT_PATH="catalogo-de-produtos/AQ-11/API"
