@@ -36,6 +36,8 @@ export class TelaProdutos {
     marca!: Locator;
     marcaSelecionada!: string;  
     todasMarcas!: Locator;
+    campoPesquisa!:Locator;
+    botaoPesquisar!:Locator;
 
 
 
@@ -48,47 +50,13 @@ export class TelaProdutos {
         this.listaProdutos = this.page.locator('.features_items');
         this.produtos = this.page.locator('.product-image-wrapper');
         this.viewProduct = this.page.getByRole('link', { name: 'View Product' }).first();
-
-
+        
         //metodo privado para organização
         this.inicializarLocatorsDetalhes();  
         this.inicializarLocatorsAvaliacao();
         this.inicializarLocatorsCategorias();
         this.inicializarLocatorsMarcas();
-    }
-
-    //locators separados em métodos privados - estudo
-    private inicializarLocatorsDetalhes() {
-        this.availability = this.page.locator('.product-information').getByText('Availability:');
-        this.condition = this.page.locator('.product-information').getByText('Condition:');
-        this.brand = this.page.locator('.product-information').getByText('Brand:');
-        this.nomeProduto = this.page.locator('.product-information h2');
-        this.precoProduto = this.page.locator('.product-information > span > span')
-    }
-
-    private inicializarLocatorsAvaliacao() {
-        //review
-        this.writeReview = this.page.getByRole('link', { name: 'Write Your Review' });
-        this.nomeAvaliacao = this.page.getByPlaceholder('Your Name');
-        this.emailAvaliacao = this.page.getByPlaceholder('Email Address').first();
-        this.reviewAvaliacao = this.page.getByPlaceholder('Add Review Here!');
-        this.submitButton = this.page.getByRole('button', { name: 'Submit' });
-        this.confirmacaoAvaliacao = this.page.getByText('Thank you for your review.');
-    }
-
-    private inicializarLocatorsCategorias() {
-        this.todasCategorias = this.page.locator('.panel.panel-default');
-        this.categoria = this.todasCategorias.first();
-
-        this.subcategoriasExibidas = this.categoria.locator('.panel-collapse');
-        this.subcategoria = this.subcategoriasExibidas.locator('a').first();
-
-        this.tituloResultadoFiltro = this.page.locator('h2.title');
-    }
-
-    private inicializarLocatorsMarcas() {
-        this.todasMarcas = this.page.locator('.brands-name li a');
-        this.marca = this.todasMarcas.first();
+        this.inicializarLocatorsBuscador()
     }
 
     async acessarPagina() {
@@ -104,7 +72,28 @@ export class TelaProdutos {
         await this.viewProduct.click();
     }
 
+
+    //locators separados em métodos privados - estudo
+    private inicializarLocatorsDetalhes() {
+        this.availability = this.page.locator('.product-information').getByText('Availability:');
+        this.condition = this.page.locator('.product-information').getByText('Condition:');
+        this.brand = this.page.locator('.product-information').getByText('Brand:');
+        this.nomeProduto = this.page.locator('.product-information h2');
+        this.precoProduto = this.page.locator('.product-information > span > span')
+    }
+
+    
     //avaliacao
+    private inicializarLocatorsAvaliacao() {
+        //review
+        this.writeReview = this.page.getByRole('link', { name: 'Write Your Review' });
+        this.nomeAvaliacao = this.page.getByPlaceholder('Your Name');
+        this.emailAvaliacao = this.page.getByPlaceholder('Email Address').first();
+        this.reviewAvaliacao = this.page.getByPlaceholder('Add Review Here!');
+        this.submitButton = this.page.getByRole('button', { name: 'Submit' });
+        this.confirmacaoAvaliacao = this.page.getByText('Thank you for your review.');
+    }
+
     async inserirNomeAvaliacao(nome:string){
         await this.nomeAvaliacao.fill(nome);
     }
@@ -122,6 +111,16 @@ export class TelaProdutos {
     }
 
     //categorias
+    private inicializarLocatorsCategorias() {
+        this.todasCategorias = this.page.locator('.panel.panel-default');
+        this.categoria = this.todasCategorias.first();
+
+        this.subcategoriasExibidas = this.categoria.locator('.panel-collapse');
+        this.subcategoria = this.subcategoriasExibidas.locator('a').first();
+
+        this.tituloResultadoFiltro = this.page.locator('h2.title');
+    }
+
     async selecionarCategoria(indice: number = 0) {
         const categoriaSelecionada = this.todasCategorias.nth(indice);
 
@@ -140,6 +139,11 @@ export class TelaProdutos {
     }
 
     //marcas
+    private inicializarLocatorsMarcas() {
+        this.todasMarcas = this.page.locator('.brands-name li a');
+        this.marca = this.todasMarcas.first();
+    }
+
     async selecionarMarca(indice: number = 0) {
         this.marca = this.todasMarcas.nth(indice);
 
@@ -149,4 +153,20 @@ export class TelaProdutos {
 
         await this.marca.click();
     }
+
+    //buscador
+    private inicializarLocatorsBuscador() {
+        this.campoPesquisa = this.page.locator('#search_product');
+        this.botaoPesquisar = this.page.locator('#submit_search');
+    }
+
+    //pesquisar
+    async pesquisarProduto(nomeProduto: string) {
+        await this.campoPesquisa.fill(nomeProduto);
+    }
+
+    async acionarPesquisa() {
+        await this.botaoPesquisar.click();
+    }
+    
 }

@@ -110,9 +110,11 @@ const configuracaoStories = {
 
     'AQ-11': {
         ciclos: {
+            UI: 'AQ-CY-16',
             API: 'AQ-CY-13',
         },
         validarCaso: {
+            UI:numero => [38,39,40,41,42,43,44].includes(numero),
             API: numero => [45,46].includes(numero),
         },
     },
