@@ -23,7 +23,7 @@ export const usuarioValido = {
 };
 
 export const usuarioInvalido = { 
-  email:  emailGerado(),
+  email: 'esseemailnaoexiste',
   password: 'essasenhanaoexiste',
 };
 
