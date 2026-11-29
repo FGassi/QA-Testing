@@ -81,6 +81,7 @@ test.describe('Logout de usuário - UI', {tag: ['@ui']} ,() => {
         await test.step('And adicionou produtos ao carrinho', async () => {
             await paginaProdutos.menu.acessarTelaProdutos();
             await paginaProdutos.adicionarProduto();
+            await paginaProdutos.fecharModalAdicaoCarrinho();
         });
 
         await test.step('When realizar Logout', async () => {

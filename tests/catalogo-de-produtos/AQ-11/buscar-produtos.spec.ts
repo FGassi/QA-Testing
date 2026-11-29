@@ -17,7 +17,7 @@ test.describe('Quando usuário está presente na página de produtos', { tag: ['
     });
 
     test('@AQ-TC-38: Buscar produto existente pelo nome completo', {
-        tag: ['@smoke','@regression'],
+        tag: ['@regression'],
     }, async ({ page }) => {
 
         const nomeProduto = 'Blue Top';
