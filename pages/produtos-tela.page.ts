@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { Menu } from '../components/menu.component';
 
 export class TelaProdutos {
@@ -10,6 +10,7 @@ export class TelaProdutos {
     listaProdutos: Locator;
     produtos: Locator;
     viewProduct: Locator;
+    continuarComprando: Locator;
 
     //metodo privado de organização
     availability!: Locator;
@@ -44,6 +45,7 @@ export class TelaProdutos {
     constructor(page: Page) {
         this.page = page;
         this.menu = new Menu(page);
+        this.continuarComprando = this.page.getByRole('button', {name: 'Continue Shopping'});
         this.produtoUm = this.page.locator('a[data-product-id="1"]').first();
         this.emptyCart = this.page.getByText('Cart is empty!');
         this.titulo = this.page.getByRole('heading', { name: 'All Products' });
@@ -67,9 +69,22 @@ export class TelaProdutos {
         await this.produtoUm.scrollIntoViewIfNeeded();
         await this.produtoUm.click();
     }
+    
+    async fecharModalAdicaoCarrinho() {
+        await this.continuarComprando.click();
+        await this.page.locator('#cartModal').waitFor({ state: 'hidden' });
+    }
 
     async visualizarProduto() {
-        await this.viewProduct.click();
+    console.log('URL antes do clique:', this.page.url());
+
+    await this.viewProduct.click();
+
+    console.log('URL depois do clique:', this.page.url());
+    console.log('Título da página:', await this.page.title());
+
+    await this.page.waitForURL(/\/product_details\/\d+/);
+    await expect(this.nomeProduto).toBeVisible()
     }
 
 
