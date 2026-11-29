@@ -1,185 +1,271 @@
 # QA-Testing
 
-Projeto de QA com foco em testes funcionais, gestão de testes, BDD e automação de testes web e de API, utilizando o [Automation Exercise](https://automationexercise.com/) como aplicação sob teste.
+Projeto de QA com foco em testes funcionais, gestão de testes, BDD e automação de testes Web e de API, utilizando a plataforma [Automation Exercise](https://automationexercise.com/) como aplicação sob teste.
 
-O objetivo é demonstrar um fluxo de trabalho de QA, desde a análise de requisitos e o planejamento dos testes até a documentação, automação, execução, integração com ferramentas de gestão de testes e análise dos resultados.
+O objetivo é demonstrar um fluxo de QA de ponta a ponta, desde a definição dos requisitos e cenários de teste até a automação, execução em CI/CD, integração com ferramentas de gestão e geração de relatórios.
 
-## Stack
+## Aplicação sob teste
 
-| Área | Ferramentas |
+A aplicação utilizada no projeto é a Automation Exercise.
+
+![Página inicial da aplicação](docs/images/HomePage.png)
+
+## Tecnologias e ferramentas
+
+| Tecnologia / Ferramenta | Finalidade |
 |---|---|
-| Gestão de requisitos e tarefas | Jira |
-| Gestão de casos de teste | BesTest |
-| Documentação e versionamento | Markdown, Git e GitHub |
-| BDD | Gherkin |
-| Testes exploratórios de API | Postman |
-| Automação de testes de UI e API | Playwright + TypeScript |
-| Organização da automação | Page Object Model (POM) |
-| Integração com ferramentas externas | Node.js e REST API |
-| CI/CD | GitHub Actions |
-| Publicação de relatórios | GitHub Pages |
+| Jira | Gestão de épicos, histórias de usuário e acompanhamento dos testes |
+| BesTest | Gestão de casos de teste e resultados de execução |
+| Markdown, Git e GitHub | Documentação e versionamento |
+| Gherkin | Especificação de cenários BDD |
+| Postman | Testes exploratórios e validação de APIs |
+| Playwright + TypeScript | Automação de testes Web e API |
+| Page Object Model (POM) | Organização e reutilização de elementos e ações |
+| Node.js + REST API | Desenvolvimento do script de integração com o BesTest |
+| GitHub Actions | Execução automatizada em CI/CD |
+| GitHub Pages | Publicação dos relatórios de execução |
 
 ## Processo de QA
 
-1. **Jira:** organização de Epics, User Stories e critérios de aceitação.
-2. **BesTest:** criação e gerenciamento de requisitos e casos de teste.
-3. **Gherkin:** documentação dos comportamentos esperados em cenários BDD.
-4. **Rastreabilidade:** relacionamento entre User Stories, requisitos e casos de teste.
-5. **Postman:** exploração de endpoints, envio de requisições e análise de parâmetros, respostas e códigos HTTP.
-6. **Git e GitHub:** versionamento, organização por branches, commits e Pull Requests.
-7. **Playwright:** implementação e execução de testes automatizados de UI e API utilizando TypeScript.
-8. **GitHub Actions:** execução automatizada dos testes por meio de um pipeline CI/CD.
-9. **Integração com o BesTest:** sincronização automática dos resultados das execuções automatizadas por meio de sua REST API.
-10. **Relatórios e evidências:** geração de relatórios HTML, armazenamento dos resultados e publicação pelo GitHub Pages.
+O projeto segue um fluxo de trabalho que contempla:
 
-## Estrutura do repositório
+1. Definição de épicos e histórias de usuário no Jira.
+2. Criação e organização dos casos de teste no BesTest.
+3. Especificação dos cenários utilizando Gherkin.
+4. Elaboração da matriz de rastreabilidade entre histórias e casos de teste.
+5. Testes exploratórios e validação de APIs com Postman.
+6. Desenvolvimento e versionamento utilizando Git e GitHub.
+7. Automação dos cenários Web e API com Playwright e TypeScript.
+8. Execução local e automatizada por meio do GitHub Actions.
+9. Sincronização dos resultados com o BesTest por meio de integração REST API.
+10. Geração e publicação dos relatórios de execução.
+
+### Estratégia de branches
+
+O projeto utiliza três branches com responsabilidades distintas:
+
+- **`dev`:** branch de desenvolvimento, onde são realizadas as implementações e ajustes.
+- **`main`:** branch principal, atualizada por meio de Pull Requests a partir da `dev`. O push na `main` dispara a execução automatizada de smoke tests.
+- **`relatorios`:** branch destinada ao armazenamento dos relatórios gerados pelo pipeline.
+
+Esse fluxo mantém o desenvolvimento separado da versão principal e dos artefatos de execução.
+
+## Estrutura do projeto
 
 ```text
 QA-Testing/
-├── .github/
-│   └── workflows/
-│       └── playwright.yml
+├── .github/workflows/
+│   └── playwright.yml
 ├── .postman/
 │   └── resources.yaml
+├── components/
+│   └── menu.component.ts
 ├── docs/
-│   ├── epics/
-│   │   └── conta-e-autenticacao/
-│   │       ├── stories.md
-│   │       └── matriz-rastreabilidade.md
-│   └── reports/
-│       └── conta-autenticacao/
-│           └── AQ-2/
+│   └── epics/
+│       └── contaeautenticacao/
+│           ├── matriz-rastreabilidade.md
+│           ├── stories.md
+│           └── findings/
 ├── features/
-│   └── cadastrar_novo_usuario.feature
+│   ├── catalogo-produtos/
+│   │   ├── avaliar-produtos.feature
+│   │   ├── buscar-produtos-api.feature
+│   │   ├── buscar-produtos.feature
+│   │   ├── filtrar-produtos.feature
+│   │   ├── visualizar-produtos-api.feature
+│   │   └── visualizar-produtos.feature
+│   └── conta-autenticacao/
+│       ├── cadastrar_novo_usuario-api.feature
+│       ├── cadastrar_novo_usuario.feature
+│       ├── deletar-conta-api.feature
+│       ├── deletar-conta.feature
+│       ├── realizar-login-api.feature
+│       ├── realizar-login.feature
+│       └── realizar-logout.feature
+├── fixtures/
+│   └── test-fixture.ts
+├── pages/
+│   ├── home-tela.page.ts
+│   ├── produtos-tela.page.ts
+│   ├── segunda-tela-cadastro.page.ts
+│   ├── tela-autenticacao.page.ts
+│   └── tela-confirmacao.page.ts
+├── postman/
+│   ├── collections/
+│   ├── environments/
+│   └── globals/
 ├── scripts/
 │   └── sincronizar-bestest.js
+├── test-data/
+│   └── usuarios.ts
 ├── tests/
+│   ├── catalogo-de-produtos/
+│   │   ├── AQ-9/
+│   │   │   ├── visualizar-produtos-api.spec.ts
+│   │   │   └── visualizar-produtos.spec.ts
+│   │   ├── AQ-10/
+│   │   │   └── filtrar-produtos.spec.ts
+│   │   ├── AQ-11/
+│   │   │   ├── buscar-produtos-api.spec.ts
+│   │   │   └── buscar-produtos.spec.ts
+│   │   └── AQ-12/
+│   │       └── avaliar-produtos.spec.ts
 │   └── conta-autenticacao/
-│       └── AQ-2/
-│           ├── cadastro.spec.ts
-│           └── cadastro-api.spec.ts
+│       ├── AQ-2/
+│       │   ├── cadastro-api.spec.ts
+│       │   └── cadastro.spec.ts
+│       ├── AQ-3/
+│       │   ├── login-api.spec.ts
+│       │   └── login.spec.ts
+│       ├── AQ-4/
+│       │   └── logout.spec.ts
+│       └── AQ-5/
+│           ├── deletar-conta-api.spec.ts
+│           └── deletar-conta.spec.ts
 ├── playwright.config.ts
 ├── package.json
+├── tsconfig.json
 └── README.md
 ```
 
-## Escopo de testes
+## Escopo dos testes
 
-| Epic | Funcionalidade | Cobertura | Automação | Status |
-|---|---|---|---|---|
-| Conta e autenticação | Cadastro de novo usuário | Validação de campos, formato de e-mail, e-mail existente e cadastro bem-sucedido | UI e API — AQ-2 | Concluída |
+Os testes estão organizados por épicos, que agrupam as funcionalidades e histórias de usuário correspondentes.
 
-## Técnicas aplicadas na automação
+| Épic | Funcionalidades cobertas |
+|---|---|
+| Conta e autenticação | Cadastro, login, logout e exclusão de conta |
+| Catálogo de produtos | Visualização, filtros, busca e avaliação de produtos |
 
-- Page Object Model (POM).
-- Organização de dados com objetos e arrays de objetos.
-- Desestruturação de objetos e spread operator.
-- Computed property names (propriedades dinâmicas).
-- Testes parametrizados com Playwright.
-- Utilização de variáveis de ambiente (`.env`) e GitHub Secrets.
-- Organização dos testes por tags: `@smoke`, `@regression`, `@ui` e `@api`.
-- Utilização de seletores e estratégias de interação para automação de interfaces web.
-- Validação de respostas HTTP e dados retornados pela API.
+Cada caso de teste, originário dos critérios de aceitação de cada User Story, possui uma identificação própria (AQ-TC), permitindo relacionar os cenários automatizados às histórias de usuário e aos registros no BesTest.
 
-## Automação e execução
+## Estratégias e técnicas utilizadas
 
-Os testes automatizados são desenvolvidos com Playwright e TypeScript.
+- Page Object Model (POM) para separar a interação com a interface da lógica dos testes.
+- Fixtures para compartilhar configurações e comportamentos entre os testes, incluindo o tratamento de anúncios que podem interferir na automação.
+- Testes parametrizados e reutilização de dados.
+- Validação de elementos, navegação e respostas HTTP.
+- Separação entre testes de interface (UI) e testes de API.
+- Organização por tags, como `@smoke`, `@regression`, `@ui` e `@api`.
+- Utilização de variáveis de ambiente e secrets para proteger dados sensíveis.
+- Execução em diferentes navegadores: Chromium, Firefox e WebKit.
 
-A execução pode ser realizada localmente ou por meio do GitHub Actions.
+## Execução dos testes
 
 ### Execução local
 
-Instale as dependências:
+Instalação das dependências e navegadores:
 
 ```bash
 npm install
-```
-
-Instale os navegadores do Playwright:
-
-```bash
 npx playwright install
 ```
 
-Execute todos os testes:
+Executar todos os testes:
 
 ```bash
 npx playwright test
 ```
 
-Execute apenas os testes Smoke:
+Executar somente os testes de smoke:
 
 ```bash
 npx playwright test --grep "@smoke"
 ```
 
-### Pipeline CI/CD
+### Execução por módulo no GitHub Actions
 
-O pipeline utiliza GitHub Actions para executar os testes automatizados, sincronizar os resultados com o BesTest e publicar os relatórios HTML.
+O workflow permite selecionar manualmente o conjunto de testes que será executado, evitando a necessidade de executar toda a suíte quando o objetivo é validar apenas uma parte do projeto.
 
-**Execução automática**
+As opções contemplam:
 
-A cada push na branch `main`, o pipeline executa os testes identificados com a tag `@smoke`.
+- Execução completa.
+- Execução da suíte de smoke.
+- Execução por épico.
+- Execução por história de usuário.
+- Execução específica de testes de API.
 
-**Execução manual**
+![Seleção dos módulos de execução no GitHub Actions](docs/images/GitHubActions.png)
 
-Por meio da opção `workflow_dispatch` do GitHub Actions, é possível selecionar:
+## Integração com BesTest
 
-- Todos os testes.
-- Testes Smoke.
-- Todos os testes de uma Epic.
-- Testes de uma User Story específica.
-- Testes de API da User Story AQ-2.
+O projeto possui um script de integração com a API REST do BesTest (`scripts/sincronizar-bestest.js`), responsável por sincronizar os resultados das execuções automatizadas.
 
-### Integração com o BesTest
+O processo contempla:
 
-O projeto possui um script em Node.js responsável por sincronizar os resultados das execuções do Playwright com os casos de teste cadastrados no BesTest.
+- Leitura dos resultados gerados pelo Playwright em JSON.
+- Identificação dos casos de teste por seus respectivos IDs (AQ-TC).
+- Consolidação dos resultados de testes executados em diferentes navegadores, evitando registros duplicados.
+- Associação das execuções aos ciclos correspondentes.
+- Atualização dos resultados e comentários por meio da API REST.
+- Controle de concorrência utilizando ETag e `If-Match`, evitando atualizações desnecessárias.
 
-O processo funciona da seguinte maneira:
+A classificação consolidada considera os seguintes critérios:
 
-1. O Playwright executa os testes e gera um relatório JSON com os resultados das execuções.
-2. O script `sincronizar-bestest.js` lê esse arquivo e identifica os casos de teste por meio dos identificadores presentes nos títulos dos testes, como `AQ-TC-1` e `AQ-TC-9`.
-3. Os resultados de UI são consolidados considerando as execuções nos navegadores Chromium, Firefox e WebKit, evitando atualizações duplicadas do mesmo caso de teste.
-4. Os resultados são associados às respectivas execuções no BesTest, considerando o tipo de teste e o ciclo correspondente.
-5. O script consulta a REST API do BesTest para localizar a execução e atualizar seu resultado e comentários.
-
-A consolidação dos resultados considera as seguintes regras:
-
-| Condição das execuções | Resultado sincronizado |
+| Condição | Resultado |
 |---|---|
 | Pelo menos uma execução falhou | FAILED |
 | Todas as execuções passaram | PASSED |
 | Todas as execuções foram ignoradas | SKIPPED |
-| Combinação de execuções aprovadas e ignoradas | BLOCKED |
+| Combinação de testes aprovados e ignorados | BLOCKED |
 
-A comunicação com o BesTest utiliza autenticação por token Bearer. Para atualizar os registros, o script utiliza o método HTTP `PATCH` e o cabeçalho `If-Match`, com o ETag obtido previamente por meio de uma requisição `GET`. Esse mecanismo permite verificar a versão do recurso antes da atualização.
+O token de acesso é armazenado localmente em `.env` e, no GitHub Actions, em um secret (`BESTEST_API_TOKEN`).
 
-O script também verifica se o resultado já está atualizado no BesTest, evitando requisições desnecessárias.
+A sincronização é executada mesmo quando há falhas nos testes, permitindo registrar os resultados no BesTest sem ocultar o status final do workflow.
 
-**Gerenciamento de credenciais**
+![Dashboard Bestest Jira](docs/images/JiraBestestDashboard.png)
 
-- Localmente, o token de autenticação é armazenado na variável `BESTEST_API_TOKEN`, em um arquivo `.env` excluído do versionamento pelo `.gitignore`.
-- No GitHub Actions, o token é disponibilizado por meio de um GitHub Secret, evitando sua exposição no código-fonte.
-- Os dados utilizados pelos testes automatizados são armazenados em GitHub Environment Secrets.
+## Relatórios e evidências
 
-**Tratamento de falhas**
+Os testes geram relatórios HTML e resultados em JSON. Os relatórios são disponibilizados por meio do GitHub Pages, permitindo consultar as execuções realizadas pelo pipeline.
 
-A etapa de sincronização é executada mesmo quando há falhas nos testes, permitindo registrar os resultados no BesTest. Ao final do pipeline, uma falha na execução dos testes continua sendo sinalizada como falha no workflow.
+## Findings
 
-### Relatórios e evidências
+Durante a execução dos testes exploratórios e automatizados, foram identificadas inconsistências entre o comportamento observado e o comportamento esperado da aplicação.
 
-O Playwright gera relatórios HTML e JSON durante a execução.
+Os findings são documentados com o contexto, o cenário relacionado, o comportamento esperado e o comportamento obtido, acompanhados de evidências.
 
-- **HTML:** permite visualizar os resultados, detalhes das execuções, falhas e evidências dos testes.
-- **JSON:** fornece os dados estruturados utilizados pelo script de sincronização com o BesTest.
-- **GitHub Pages:** disponibiliza os relatórios HTML publicados para consulta.
+### Finding — Resultado de busca por Dress apresenta produto cuja correspondência está apenas na categoria
 
-Os relatórios são armazenados na branch `relatorios`, separadamente do código-fonte, e publicados pelo GitHub Pages no diretório correspondente à Epic e à User Story.
+**Caso de teste relacionado:** AQ-TC-43 — Realizar uma nova pesquisa após uma pesquisa anterior.
 
-### Organização das branches
+**Contexto:** Durante a validação da funcionalidade de busca de produtos, foi realizada uma pesquisa utilizando o termo `Dress`.
 
-O projeto utiliza três branches com responsabilidades distintas:
+**Comportamento observado:** Entre os resultados retornados, foi identificado o produto `Sleeves Top and Short - Blue & Pink`. Embora o nome do produto não contenha o termo pesquisado, sua categoria é `Kids > Dress`.
 
-- **`main`:** branch principal, que recebe as alterações por meio de Pull Requests. Cada push executa automaticamente os testes Smoke.
-- **`dev`:** branch de desenvolvimento e integração das alterações antes de serem enviadas à `main`.
-- **`relatorios`:** branch destinada exclusivamente ao armazenamento dos relatórios gerados pelo Playwright após as execuções no GitHub Actions. Mantém os artefatos separados do código-fonte do projeto.
+**Comportamento esperado:** Os resultados da pesquisa deveriam apresentar correspondência com o termo informado no nome do produto, conforme o objetivo do cenário de busca.
+
+**Possível inconsistência:** O resultado sugere que a busca também considera a categoria do produto, mesmo quando o nome não contém o termo pesquisado. A situação foi registrada para evidenciar a diferença entre o critério esperado no cenário e o comportamento observado.
+
+**Evidências:**
+
+- Captura da pesquisa com o termo `Dress` e o resultado `Sleeves Top and Short - Blue & Pink`.
+- Captura da categoria do produto, exibindo `Kids > Dress`.
+
+![Evidência do resultado de busca por Dress](docs/images/FindingDress.png)
+
+## Limitações conhecidas
+
+Durante as execuções dos testes de interface no GitHub Actions, foi identificada uma limitação relacionada à proteção automática da própria aplicação Automation Exercise.
+
+Em algumas execuções, ao acessar a página de produtos, a aplicação apresenta uma tela de verificação com a mensagem:
+
+```text
+Please wait while your request is being verified...
+```
+
+Essa verificação é um mecanismo externo de proteção contra acessos automatizados. Como o GitHub Actions executa os testes em um ambiente de CI, a aplicação pode interpretar essas requisições como tráfego automatizado e exigir uma validação antes de liberar o conteúdo da página.
+
+Quando isso acontece, a lista de produtos não é carregada. Consequentemente, os elementos esperados pelos testes, como os links de visualização dos produtos, não ficam disponíveis. Isso pode provocar falhas por timeout que não representam necessariamente um defeito nos seletores ou na implementação da automação.
+
+Para evitar que uma limitação externa seja registrada incorretamente como uma aprovação ou como uma falha funcional do produto, foi implementado um tratamento que identifica a mensagem de verificação e marca o teste afetado como `skipped`.
+
+Dessa forma, o resultado preserva a distinção entre um teste efetivamente executado e uma execução impedida por uma condição externa. Os testes de API não dependem do carregamento dessa página e não são afetados por esse tratamento.
+
+![Página de produtos](docs/images/ProductsPage.png)
+
+## Organização das branches
+
+- `dev`: desenvolvimento e integração das alterações.
+- `main`: versão principal do projeto, atualizada por Pull Requests e utilizada como gatilho para a execução de smoke tests.
+- `relatorios`: armazenamento dos relatórios gerados pelo pipeline.
