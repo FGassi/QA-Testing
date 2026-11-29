@@ -46,7 +46,6 @@
 | Catálogo de produtos | AQ-9 - Visualizar produtos | AQ-REQ-5 - Visualizar produtos | AQ-TC-52 - [API] Consultar a lista de produtos pela API
 | Catálogo de produtos | AQ-9 - Visualizar produtos | AQ-REQ-5 - Visualizar produtos | AQ-TC-53 - [API] Consultar a lista de produtos utilizando método POST
 | Catálogo de produtos | AQ-10 - Filtrar produtos | AQ-REQ-7 - Filtrar produtos | AQ-TC-54 - [UI] Filtrar produtos por categoria
-| Catálogo de produtos | AQ-10 - Filtrar produtos | AQ-REQ-7 - Filtrar produtos | AQ-TC-55 - [UI] Filtrar produtos por subcategoria
 | Catálogo de produtos | AQ-10 - Filtrar produtos | AQ-REQ-7 - Filtrar produtos | AQ-TC-56 - [UI] Filtrar produtos por marca
 | Catálogo de produtos | AQ-10 - Filtrar produtos | AQ-REQ-7 - Filtrar produtos | AQ-TC-57 - [UI] Alterar o filtro de categoria aplicado
 | Catálogo de produtos | AQ-10 - Filtrar produtos | AQ-REQ-7 - Filtrar produtos | AQ-TC-58 - [UI] Alterar a marca selecionada

@@ -104,7 +104,7 @@ const configuracaoStories = {
             UI: 'AQ-CY-15',
         },
         validarCaso: {
-            API: numero => [54,56,57,58].includes(numero),
+            UI: numero => [54,56,57,58].includes(numero),
         },
     },
 
