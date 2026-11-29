@@ -30,7 +30,7 @@ A aplicação utilizada no projeto é a Automation Exercise.
 O projeto segue um fluxo de trabalho que contempla:
 
 1. Definição de épicos e histórias de usuário no Jira.
-2. Criação e organização dos casos de teste no BesTest.
+2. Criação e organização dos requisitos e casos de teste no BesTest.
 3. Especificação dos cenários utilizando Gherkin.
 4. Elaboração da matriz de rastreabilidade entre histórias e casos de teste.
 5. Testes exploratórios e validação de APIs com Postman.
@@ -39,6 +39,10 @@ O projeto segue um fluxo de trabalho que contempla:
 8. Execução local e automatizada por meio do GitHub Actions.
 9. Sincronização dos resultados com o BesTest por meio de integração REST API.
 10. Geração e publicação dos relatórios de execução.
+
+![Requisitos elaborados a partir do Bestest](docs/images/RequisitosBestest.png)
+![Casos de teste elaborados a partir do Bestest](docs/images/CasosTesteBestest.png)
+![Cenário de um caso de teste em Bestest](docs/images/CenarioBestest.png)
 
 ### Estratégia de branches
 
