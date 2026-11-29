@@ -1,4 +1,3 @@
-
 name: Playwright Tests and Report
 
 on:
@@ -6,11 +5,11 @@ on:
     branches:
       - main
     paths-ignore:
-      - 'docs/reports/**'  
+      - "docs/reports/**"
   workflow_dispatch:
     inputs:
       execution:
-        description: 'Selecione o teste a ser executado'
+        description: "Selecione o teste a ser executado"
         required: true
         type: choice
         options:
@@ -53,7 +52,7 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
+
       - name: Checkout reports branch
         uses: actions/checkout@v4
         with:
