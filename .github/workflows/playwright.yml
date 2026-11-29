@@ -1,4 +1,3 @@
-
 name: Playwright Tests and Report
 
 on:
@@ -6,11 +5,11 @@ on:
     branches:
       - main
     paths-ignore:
-      - 'docs/reports/**'  
+      - "docs/reports/**"
   workflow_dispatch:
     inputs:
       execution:
-        description: 'Selecione o teste a ser executado'
+        description: "Selecione o teste a ser executado"
         required: true
         type: choice
         options:
@@ -53,7 +52,7 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
+
       - name: Checkout reports branch
         uses: actions/checkout@v4
         with:
@@ -158,13 +157,13 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - name: Sync results with BesTest
-        if: ${{ inputs.execution != 'Diagnóstico: página Products' }}
+        if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
         run: node scripts/sincronizar-bestest.js
         env:
           BESTEST_API_TOKEN: ${{ secrets.BESTEST_API_TOKEN }}
 
       - name: Prepare report
-        if: ${{ always() && inputs.execution != 'Diagnóstico: página Products' }}
+        if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
         #if: always()
         run: |
           mkdir -p docs/reports
@@ -244,7 +243,7 @@ jobs:
           cp -R playwright-report/. "docs/reports/$REPORT_PATH/"
 
       - name: Save updated report
-        if: ${{ inputs.execution != 'Diagnóstico: página Products' }}
+        if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
         run: |
           git -C reports-store config user.name "github-actions[bot]"
           git -C reports-store config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -265,13 +264,13 @@ jobs:
           fi
 
       - name: Upload Pages artifact
-        if: ${{ inputs.execution != 'Diagnóstico: página Products' }}
+        if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
         uses: actions/upload-pages-artifact@v4
         with:
           path: docs
 
   deploy:
-    if: ${{ inputs.execution != 'Diagnóstico: página Products' }}
+    if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
     needs: test
     runs-on: ubuntu-latest
 
