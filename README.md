@@ -36,6 +36,7 @@ Cada diretório corresponde a uma categoria de execução:
 - **AQ-2 a AQ-5:** relatórios das respectivas User Stories, separados por UI e API quando aplicável.
 - **catalogo-de-produtos/Epic:** execução de todos os testes pertencentes à Epic Catálogo de produtos.
 - **AQ-9 a AQ-12:** relatórios das respectivas User Stories, separados por UI e API quando aplicável.
+- **Relatórios com erro 404:** relatórios que estão pendentes de execução. Dessa forma, seus respectivos testes não foram iniciados.
 
 ## Relatórios publicados
 
