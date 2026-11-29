@@ -18,7 +18,7 @@ test.describe('Usuário na página de produtos', {tag: ['@ui']} ,() => {
     });
 
     test('@AQ-TC-54: Filtrar produtos por categoria', {
-            tag: ['@smoke','@regression'],
+            tag: ['@regression'],
         }, async ({ page }) => {
             produtosPage = new TelaProdutos(page);
             homePage = new HomePage(page);
@@ -41,7 +41,7 @@ test.describe('Usuário na página de produtos', {tag: ['@ui']} ,() => {
     });
 
     test('@AQ-TC-56: Filtrar produtos por marca', {
-        tag: ['@smoke','@regression'],
+        tag: ['@regression'],
     }, async ({ page }) => {
 
         await test.step('When selecionar uma marca disponível', async () => {

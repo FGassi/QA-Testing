@@ -60,15 +60,7 @@ export class TelaProdutos {
     }
 
     async acessarPagina() {
-        //await this.page.goto('https://automationexercise.com/products');
-        const resposta = await this.page.goto('https://automationexercise.com/products');       
-        
-        console.log('Status HTTP:', resposta?.status());
-        console.log('URL final:', this.page.url());
-        console.log('Título:', await this.page.title());
-
-        const conteudo = await this.page.locator('body').innerText();
-        console.log('Conteúdo da página:', conteudo.slice(0, 500));
+        await this.page.goto('https://automationexercise.com/products');
     }
 
     async adicionarProduto(){
