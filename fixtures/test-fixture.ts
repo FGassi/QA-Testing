@@ -1,5 +1,4 @@
-//bloquear todas as propagandas do ads que surgirem
-import { test as base } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 
 export const test = base.extend({
   page: async ({ page }, use) => {
@@ -7,3 +6,5 @@ export const test = base.extend({
     await use(page);
   },
 });
+
+export { expect };
