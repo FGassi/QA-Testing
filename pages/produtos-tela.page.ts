@@ -62,7 +62,10 @@ export class TelaProdutos {
     }
 
     async acessarPagina() {
-        await this.page.goto('https://automationexercise.com/products');
+        await this.page.goto('https://automationexercise.com/products', {
+            waitUntil: 'domcontentloaded',
+            timeout: 60000
+        });
     }
 
     async adicionarProduto(){
