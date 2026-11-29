@@ -87,8 +87,6 @@ test.describe('Quando usuário está presente na página de produtos', {tag: ['@
 
        await test.step('Then o sistema deve apresentar a opção de visualizar os detalhes do produto', async () => {
             await produtosPage.visualizarProduto();
-
-            console.log('Quantidade de links View Product:', await produtosPage.viewProduct.count());
             await expect(produtosPage.availability).toBeVisible();
        });
 

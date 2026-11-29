@@ -94,10 +94,9 @@ export class TelaProdutos {
     }
 
     async visualizarProduto() {
-
         await this.viewProduct.click();
-
-        await expect(this.nomeProduto).toBeVisible()
+        await this.page.waitForURL(/product_details/);
+        await expect(this.nomeProduto).toBeVisible();
     }
 
 
