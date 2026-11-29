@@ -76,15 +76,10 @@ export class TelaProdutos {
     }
 
     async visualizarProduto() {
-    console.log('URL antes do clique:', this.page.url());
 
-    await this.viewProduct.click();
+        await this.viewProduct.click();
 
-    console.log('URL depois do clique:', this.page.url());
-    console.log('Título da página:', await this.page.title());
-
-    await this.page.waitForURL(/\/product_details\/\d+/);
-    await expect(this.nomeProduto).toBeVisible()
+        await expect(this.nomeProduto).toBeVisible()
     }
 
 

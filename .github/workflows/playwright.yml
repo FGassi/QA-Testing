@@ -16,6 +16,7 @@ on:
         options:
           - Todos os testes
           - Smoke testes
+          - "Diagnóstico: página Products"
           - "Epic: conta-autenticacao"
           - "Story: conta-autenticacao / AQ-2"
           - "API: conta-autenticacao / AQ-2"
@@ -69,7 +70,13 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+        run: |
+          if [ "${{ inputs.execution }}" = "Diagnóstico: página Products" ]; then
+            npx playwright install --with-deps chromium
+          else
+            npx playwright install --with-deps
+          fi
+        #run: npx playwright install --with-deps
 
       - name: Clean previous test results
         run: rm -f test-results/results.json
@@ -94,6 +101,9 @@ jobs:
                 ;;
               "Smoke testes")
                 npx playwright test --grep "@smoke"
+                ;;
+              "Diagnóstico: página Products")
+                npx playwright test tests/catalogo-de-produtos/diagnostico-products.spec.ts --project=chromium
                 ;;
               "Epic: conta-autenticacao")
                 npx playwright test "tests/conta-autenticacao/"
@@ -120,23 +130,23 @@ jobs:
                 npx playwright test "tests/conta-autenticacao/AQ-5/deletar-conta-api.spec.ts"
                 ;;
               "Story: catalogo-de-produtos / AQ-9")
-              npx playwright test "tests/catalogo-de-produtos/AQ-9/visualizar-produtos.spec.ts"
-              ;;
+                npx playwright test "tests/catalogo-de-produtos/AQ-9/visualizar-produtos.spec.ts"
+                ;;
               "API: catalogo-de-produtos / AQ-9")
                 npx playwright test "tests/catalogo-de-produtos/AQ-9/visualizar-produtos-api.spec.ts"
-              ;;
+                ;;
               "Story: catalogo-de-produtos / AQ-10")
                 npx playwright test "tests/catalogo-de-produtos/AQ-10/filtrar-produtos.spec.ts" --project=chromium --grep "AQ-TC-54"
-              ;;
+                ;;
               "Story: catalogo-de-produtos / AQ-11")
                 npx playwright test "tests/catalogo-de-produtos/AQ-11/buscar-produtos.spec.ts"
-              ;;
+                ;;
               "API: catalogo-de-produtos / AQ-11")
                 npx playwright test "tests/catalogo-de-produtos/AQ-11/buscar-produtos-api.spec.ts"
-              ;;
+                ;;
               "Story: catalogo-de-produtos / AQ-12")
                 npx playwright test "tests/catalogo-de-produtos/AQ-12/avaliar-produtos.spec.ts"
-              ;;
+                ;;
             esac
           fi
       - name: Upload artifacts Playwright
@@ -148,12 +158,14 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - name: Sync results with BesTest
+        if: inputs.execution != 'Diagnóstico: página Products'
         run: node scripts/sincronizar-bestest.js
         env:
           BESTEST_API_TOKEN: ${{ secrets.BESTEST_API_TOKEN }}
 
       - name: Prepare report
-        if: always()
+        if: always() && inputs.execution != 'Diagnóstico: página Products'
+        #if: always()
         run: |
           mkdir -p docs/reports
 
@@ -232,6 +244,7 @@ jobs:
           cp -R playwright-report/. "docs/reports/$REPORT_PATH/"
 
       - name: Save updated report
+        if: inputs.execution != 'Diagnóstico: página Products'
         run: |
           git -C reports-store config user.name "github-actions[bot]"
           git -C reports-store config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -252,11 +265,13 @@ jobs:
           fi
 
       - name: Upload Pages artifact
+        if: inputs.execution != 'Diagnóstico: página Products'
         uses: actions/upload-pages-artifact@v4
         with:
           path: docs
 
   deploy:
+    if: inputs.execution != 'Diagnóstico: página Products'
     needs: test
     runs-on: ubuntu-latest
 
