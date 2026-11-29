@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { Page, Locator, expect, test } from '@playwright/test';
 import { Menu } from '../components/menu.component';
 
 export class TelaProdutos {
@@ -66,6 +66,21 @@ export class TelaProdutos {
             waitUntil: 'domcontentloaded',
             timeout: 60000
         });
+
+        await this.verificarBloqueioAntiBot();
+
+        await expect(this.listaProdutos).toBeVisible({ timeout: 20000 });
+    }
+
+    async verificarBloqueioAntiBot() {
+        const bloqueio = this.page.getByText(
+            'Please wait while your request is being verified...',
+            { exact: true }
+        );
+
+        if (await bloqueio.isVisible({ timeout: 5000 }).catch(() => false)) {
+            test.skip(true, 'Bloqueio anti-bot do Automation Exercise.');
+        }
     }
 
     async adicionarProduto(){
