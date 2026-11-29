@@ -50,6 +50,12 @@ O projeto utiliza três branches com responsabilidades distintas:
 
 Esse fluxo mantém o desenvolvimento separado da versão principal e dos artefatos de execução.
 
+## Organização das branches
+
+- `dev`: desenvolvimento e integração das alterações.
+- `main`: versão principal do projeto, atualizada por Pull Requests e utilizada como gatilho para a execução de smoke tests.
+- `relatorios`: armazenamento dos relatórios gerados pelo pipeline.
+
 ## Estrutura do projeto
 
 ```text
@@ -244,28 +250,3 @@ Os findings são documentados com o contexto, o cenário relacionado, o comporta
 
 ![Evidência do resultado de busca por Dress](docs/images/FindingDress.png)
 
-## Limitações conhecidas
-
-Durante as execuções dos testes de interface no GitHub Actions, foi identificada uma limitação relacionada à proteção automática da própria aplicação Automation Exercise.
-
-Em algumas execuções, ao acessar a página de produtos, a aplicação apresenta uma tela de verificação com a mensagem:
-
-```text
-Please wait while your request is being verified...
-```
-
-Essa verificação é um mecanismo externo de proteção contra acessos automatizados. Como o GitHub Actions executa os testes em um ambiente de CI, a aplicação pode interpretar essas requisições como tráfego automatizado e exigir uma validação antes de liberar o conteúdo da página.
-
-Quando isso acontece, a lista de produtos não é carregada. Consequentemente, os elementos esperados pelos testes, como os links de visualização dos produtos, não ficam disponíveis. Isso pode provocar falhas por timeout que não representam necessariamente um defeito nos seletores ou na implementação da automação.
-
-Para evitar que uma limitação externa seja registrada incorretamente como uma aprovação ou como uma falha funcional do produto, foi implementado um tratamento que identifica a mensagem de verificação e marca o teste afetado como `skipped`.
-
-Dessa forma, o resultado preserva a distinção entre um teste efetivamente executado e uma execução impedida por uma condição externa. Os testes de API não dependem do carregamento dessa página e não são afetados por esse tratamento.
-
-![Página de produtos](docs/images/ProductsPage.png)
-
-## Organização das branches
-
-- `dev`: desenvolvimento e integração das alterações.
-- `main`: versão principal do projeto, atualizada por Pull Requests e utilizada como gatilho para a execução de smoke tests.
-- `relatorios`: armazenamento dos relatórios gerados pelo pipeline.
