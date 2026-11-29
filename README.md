@@ -243,10 +243,24 @@ Os findings são documentados com o contexto, o cenário relacionado, o comporta
 
 **Possível inconsistência:** O resultado sugere que a busca também considera a categoria do produto, mesmo quando o nome não contém o termo pesquisado. A situação foi registrada para evidenciar a diferença entre o critério esperado no cenário e o comportamento observado.
 
-**Evidências:**
-
-- Captura da pesquisa com o termo `Dress` e o resultado `Sleeves Top and Short - Blue & Pink`.
-- Captura da categoria do produto, exibindo `Kids > Dress`.
-
 ![Evidência do resultado de busca por Dress](docs/images/FindingDress.png)
 
+## Limitações conhecidas
+
+### Tela de verificação do Automation Exercise no CI
+
+Em algumas execuções no GitHub Actions, o site exibe a mensagem
+"Please wait while your request is being verified..." no lugar do conteúdo.
+Quando isso ocorre:
+
+- os testes de UI que acessam a home falham por timeout ao procurar elementos;
+- os testes de API recebem HTML em vez de JSON.
+
+![Evidência do bloqueio anti bot CI](docs/images/ErroBloqueio.png)
+
+**Observações:**
+- O bloqueio é intermitente: em outras execuções, o mesmo código passou
+  (14 passed no AQ-9, incluindo o AQ-TC-47 nos três navegadores).
+- A causa provável é a verificação do site sobre tráfego de CI. Não foi
+  possível confirmar o mecanismo exato.
+- Quando ocorre, a execução é repetida.
