@@ -23,6 +23,7 @@ on:
           - "Story: conta-autenticacao / AQ-4"
           - "Story: conta-autenticacao / AQ-5"
           - "API: conta-autenticacao / AQ-5"
+          - "Epic: catalogo-de-produtos"
           - "Story: catalogo-de-produtos / AQ-9"
           - "API: catalogo-de-produtos / AQ-9"
           - "Story: catalogo-de-produtos / AQ-10"
@@ -118,6 +119,9 @@ jobs:
               "API: conta-autenticacao / AQ-5")
                 npx playwright test "tests/conta-autenticacao/AQ-5/deletar-conta-api.spec.ts"
                 ;;
+              "Epic: catalogo-de-produtos")
+                npx playwright test "tests/catalogo-de-produtos/"
+                ;;
               "Story: catalogo-de-produtos / AQ-9")
                 npx playwright test "tests/catalogo-de-produtos/AQ-9/visualizar-produtos.spec.ts"
                 ;;
@@ -197,6 +201,9 @@ jobs:
                 ;;
               "API: conta-autenticacao / AQ-5")
                 REPORT_PATH="conta-autenticacao/AQ-5/API"
+                ;;
+              "Epic: catalogo-de-produtos")
+                REPORT_PATH="catalogo-de-produtos/Epic"
                 ;;
               "Story: catalogo-de-produtos / AQ-9")
                 REPORT_PATH="catalogo-de-produtos/AQ-9"
