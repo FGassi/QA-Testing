@@ -138,7 +138,7 @@ QA-Testing/
 
 Os testes estão organizados por épicos, que agrupam as funcionalidades e histórias de usuário correspondentes.
 
-| Épic | Funcionalidades cobertas |
+| Epic | Funcionalidades cobertas |
 |---|---|
 | Conta e autenticação | Cadastro, login, logout e exclusão de conta |
 | Catálogo de produtos | Visualização, filtros, busca e avaliação de produtos |
