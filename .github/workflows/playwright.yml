@@ -147,13 +147,13 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - name: Sync results with BesTest
-        if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
+        if: always()
         run: node scripts/sincronizar-bestest.js
         env:
           BESTEST_API_TOKEN: ${{ secrets.BESTEST_API_TOKEN }}
 
       - name: Prepare report
-        if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
+        if: always()
         #if: always()
         run: |
           mkdir -p docs/reports
@@ -233,7 +233,7 @@ jobs:
           cp -R playwright-report/. "docs/reports/$REPORT_PATH/"
 
       - name: Save updated report
-        if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
+        if: always()
         run: |
           git -C reports-store config user.name "github-actions[bot]"
           git -C reports-store config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -254,13 +254,13 @@ jobs:
           fi
 
       - name: Upload Pages artifact
-        if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
+        if: always()
         uses: actions/upload-pages-artifact@v4
         with:
           path: docs
 
   deploy:
-    if: "${{ always() && inputs.execution != 'Diagnóstico: página Products' }}"
+    if: always()
     needs: test
     runs-on: ubuntu-latest
 
