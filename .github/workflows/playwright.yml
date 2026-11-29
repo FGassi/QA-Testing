@@ -15,7 +15,6 @@ on:
         options:
           - Todos os testes
           - Smoke testes
-          - "Diagnóstico: página Products" ##
           - "Epic: conta-autenticacao"
           - "Story: conta-autenticacao / AQ-2"
           - "API: conta-autenticacao / AQ-2"
@@ -69,13 +68,7 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
-        run: |
-          if [ "${{ inputs.execution }}" = "Diagnóstico: página Products" ]; then
-            npx playwright install --with-deps chromium
-          else
-            npx playwright install --with-deps
-          fi
-        #run: npx playwright install --with-deps
+        run: npx playwright install --with-deps
 
       - name: Clean previous test results
         run: rm -f test-results/results.json
@@ -100,9 +93,6 @@ jobs:
                 ;;
               "Smoke testes")
                 npx playwright test --grep "@smoke"
-                ;;
-              "Diagnóstico: página Products")
-                npx playwright test tests/catalogo-de-produtos/diagnostico-products.spec.ts --project=chromium
                 ;;
               "Epic: conta-autenticacao")
                 npx playwright test "tests/conta-autenticacao/"
