@@ -311,8 +311,17 @@ async function consultarExecucoes() {
         );
 
         if (!response.ok) {
+            const erro = await response.text();
+
+            if (response.status === 409 && erro.includes('testCycles.lockedDone')) {
+                console.warn(
+                    `${execucao.caso}: ciclo ${execucao.ciclo} concluído, resultado não atualizado no BesTest.`
+                );
+                continue;
+            }
+
             throw new Error(
-                `Erro ao consultar ${resultado.caso}: ${response.status} ${response.statusText}`
+                `Erro ao atualizar ${execucao.caso}: ${response.status} - ${erro}`
             );
         }
 
