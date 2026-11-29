@@ -27,7 +27,7 @@ export class Menu {
 
     async acessarTelaProdutos() {
         await this.productsButton.click();
-        await this.page.waitForURL('**/products');
+        await this.page.waitForURL('https://automationexercise.com/products');
     }
 
     async acessarTelaCarrinho(){
