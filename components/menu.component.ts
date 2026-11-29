@@ -12,7 +12,7 @@ export class Menu {
         this.page = page;
         this.logoutButton = this.page.getByRole('link', { name: 'Logout' });
         this.loginButton = this.page.getByRole('link', { name: 'Signup / Login' });
-        this.productsButton = this.page.getByRole('link', { name: 'Products' });
+        this.productsButton = this.page.getByRole('link', { name: 'Products', exact: true });
         this.cartButton = this.page.getByRole('link', { name: 'Cart' });
         this.deleteButton = this.page.getByRole('link', { name: 'Delete Account' }); 
     }
@@ -27,6 +27,7 @@ export class Menu {
 
     async acessarTelaProdutos() {
         await this.productsButton.click();
+        await this.page.waitForURL('**/products');
     }
 
     async acessarTelaCarrinho(){

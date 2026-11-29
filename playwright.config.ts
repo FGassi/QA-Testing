@@ -35,6 +35,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
     testIdAttribute: 'data-qa', //acrescentado a leitura de atributo
     baseURL: process.env.STAGING === '1' ? 'http://staging.example.test/' : 'http://example.test/', //arquivo .env
   },
