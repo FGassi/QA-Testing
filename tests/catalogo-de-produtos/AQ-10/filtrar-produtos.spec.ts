@@ -22,8 +22,6 @@ test.describe('Usuário na página de produtos', {tag: ['@ui']} ,() => {
         }, async ({ page }) => {
             produtosPage = new TelaProdutos(page);
             homePage = new HomePage(page);
-            //transformar locator em string
-            const titulo = await produtosPage.tituloResultadoFiltro.innerText();
 
 
         await test.step('When selecionar uma categoria disponível', async () => {
