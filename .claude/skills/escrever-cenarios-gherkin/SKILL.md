@@ -12,10 +12,11 @@ Antes de gerar os cenários, confirme que você recebeu:
 1. O código e o nome da user story, e o código e o nome do requisito (usado como Feature).
 2. Os critérios de aceitação da user story.
 3. Os detalhes do que será testado:
-   - Teste de interface: os detalhes do site, como telas, campos, botões e mensagens.
+   - Teste de interface: os detalhes do site, como telas, campos, botões e o texto exato das mensagens que o site exibe (como a confirmação de uma inscrição).
+     - Mensagens nativas do navegador (como campo obrigatório ou e-mail inválido): não peça o texto, pois ele muda conforme o navegador. Descreva de forma genérica, como "o navegador exibe a mensagem nativa de campo obrigatório".
    - Teste de API: o método da requisição, o endpoint, os parâmetros obrigatórios e a resposta esperada.
 
-Se faltar alguma dessas informações, pergunte o que falta antes de gerar os cenários. Não invente.
+Se faltar alguma dessas informações, reúna tudo o que falta e pergunte de uma só vez, antes de gerar os cenários. Não invente.
 
 ## 2. Padrão de escrita
 
